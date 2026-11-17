@@ -29,6 +29,10 @@
       url = "github:reekta92/clin-rs/3acb07932a61fbd3b1483b18891fbef61d47ef8e";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    goed = {
+      url = "git+ssh://git@github.com/nmochii/goed";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs = inputs @ {

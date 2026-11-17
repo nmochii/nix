@@ -6,7 +6,7 @@ in {
   SSoT = "/home/${name}/SSoT";
   email = "albertkhe@proton.me";
   shell = "fish"; # fish | nu | bash
-  editor = "hx";
+  editor = "goed";
   gpgKey = "EDE4DFCE";
   vcs = "jj"; # jj | git
 

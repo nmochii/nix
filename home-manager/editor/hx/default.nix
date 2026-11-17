@@ -6,7 +6,7 @@
   imports = [
     ./languages.nix
     ./keybinds.nix
-    ./settings.nix
+    ./prefs.nix
     ./theme.nix
   ];
 

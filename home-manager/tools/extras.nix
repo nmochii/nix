@@ -1,7 +1,7 @@
 [
   ./asciinema.nix
   ./benchmark.nix
-  ./eilmeldung.nix # rss
+  ./rss.nix
   ./imagemagick.nix
   ./notes.nix
   ./posting.nix

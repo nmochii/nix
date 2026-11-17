@@ -4,7 +4,7 @@
   ...
 }: {
   imports = [
-    ./settings.nix
+    ./prefs.nix
     ./aliases.nix
     ./scripts.nix
   ];

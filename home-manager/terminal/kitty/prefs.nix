@@ -13,9 +13,6 @@ lib.mkIf config.modules.terminal.enable {
     enableGitIntegration = true;
     settings = {
       shell = user.shell;
-      env = ''
-        SHELL=${user.shell}
-      '';
       hide_window_decorations = true;
       font_family = "Iosevka Nerd Font";
       font_size = 14;

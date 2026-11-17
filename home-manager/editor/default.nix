@@ -1,7 +1,7 @@
 {user, ...}:
 if builtins.hasAttr "editor" user
 then
-  assert builtins.elem user.editor ["hx"]; {
+  assert builtins.elem user.editor ["hx" "goed"]; {
     imports = [
       ./extras.nix
       ./${user.editor}

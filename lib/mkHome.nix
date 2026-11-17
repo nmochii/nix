@@ -40,6 +40,7 @@ in
         };
       }
       inputs.agenix.homeManagerModules.default
+      inputs.goed.homeManagerModules.default
       ../home-manager
       hostModule
     ];

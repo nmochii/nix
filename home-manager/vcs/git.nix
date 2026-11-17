@@ -22,6 +22,7 @@ lib.mkIf config.modules.vcs.enable {
       ".venv"
       "scratch"
       "workspaces"
+      ".goed"
     ];
     settings = {
       user = {
