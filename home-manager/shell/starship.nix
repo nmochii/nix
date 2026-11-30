@@ -1,10 +1,9 @@
 {
   config,
   lib,
-  user,
   ...
 }:
-lib.mkIf config.modules.shell.enable {
+lib.mkIf config.my.shell.enable {
   programs.starship = {
     enable = true;
     settings = {
@@ -36,7 +35,7 @@ lib.mkIf config.modules.shell.enable {
       nix_shell.format = "[󰘧]($style) ";
       git_branch = {
         format = "[$symbol$branch(:$remote_branch)]($style) ";
-        disabled = user.vcs != "git";
+        disabled = config.programs.jujutsu.enable;
       };
       # https://github.com/jj-vcs/jj/wiki/Starship
       custom.jj = {
@@ -44,8 +43,12 @@ lib.mkIf config.modules.shell.enable {
         when = "jj root --ignore-working-copy --quiet";
         symbol = "[](bold purple)";
         format = "[$symbol ($output)]($style) ";
-        disabled = user.vcs != "jj";
-        shell = ["sh" "--norc" "--noprofile"];
+        disabled = !config.programs.jujutsu.enable;
+        shell = [
+          "sh"
+          "--norc"
+          "--noprofile"
+        ];
       };
     };
   };

@@ -1,16 +1,17 @@
 {
   config,
   lib,
-  ui,
   ...
 }:
-lib.mkIf config.modules.ui.enable {
+lib.mkIf (config.my.ui.enable && config.my.ui.interface == "niri") {
   programs.niri.settings = {
     layout = {
       gaps = 8;
       focus-ring.width = 1;
       center-focused-column = "never";
-      default-column-width = {proportion = 2. / 5.;};
+      default-column-width = {
+        proportion = 2. / 5.;
+      };
     };
     window-rules = [
       {
@@ -25,13 +26,12 @@ lib.mkIf config.modules.ui.enable {
     ];
     cursor = {
       size = 24;
-      theme = ui.cursor-theme;
+      theme = config.my.ui.cursorTheme;
     };
     input = {
       keyboard.xkb = {
-        layout = "us";
-        variant = "intl";
-        options = "ctrl:nocaps";
+        inherit (config.my.keyboard) layout variant;
+        options = lib.concatStringsSep "," config.my.keyboard.options;
       };
       touchpad.natural-scroll = false;
     };

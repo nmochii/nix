@@ -1,22 +1,18 @@
 {
   config,
   lib,
-  user,
   ...
 }:
-lib.mkIf config.modules.tools.enable {
+lib.mkIf config.my.tools.enable {
   programs.eza = {
-    enable = user.shell != "nu";
+    enable = config.my.shell.program != "nu";
     git = true;
     icons = "auto";
   };
 
-  home.shellAliases =
-    if user.shell != "nu"
-    then {
-      l = "eza -l";
-    }
-    else {};
+  home.shellAliases = lib.mkIf config.programs.eza.enable {
+    l = "eza -l";
+  };
 
   programs.fish.shellAbbrs = lib.mkIf config.programs.fish.enable {
     ls = "eza";

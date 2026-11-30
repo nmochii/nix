@@ -2,7 +2,8 @@
   config,
   lib,
   ...
-}: {
+}:
+{
   imports = [
     ./languages.nix
     ./keybinds.nix
@@ -10,7 +11,7 @@
     ./theme.nix
   ];
 
-  config = lib.mkIf config.modules.editor.enable {
+  config = lib.mkIf (config.my.editor.enable && config.my.editor.program == "hx") {
     programs.helix.enable = true;
   };
 }

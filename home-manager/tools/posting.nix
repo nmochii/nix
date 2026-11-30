@@ -3,7 +3,7 @@
   lib,
   ...
 }:
-lib.mkIf (config.modules.tools.enable && config.modules.tools.extrasEnable) {
+lib.mkIf (config.my.tools.enable && config.my.tools.extras.enable) {
   programs.posting = {
     enable = true;
     settings = {

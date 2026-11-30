@@ -1,25 +1,20 @@
-{
-  config,
-  lib,
-  ...
-}:
-lib.mkIf config.modules.editor.enable {
+{ lib, ... }: {
   programs.helix = {
     languages.language-server = {
       ruff = {
         command = "ruff";
-        args = ["server"];
+        args = [ "server" ];
       };
       pyright = {
         command = "pyright-langserver";
-        args = ["--stdio"];
+        args = [ "--stdio" ];
         config.python.analysis = {
           autoImportCompletions = true;
         };
       };
       emmet-ls = {
         command = "emmet-ls";
-        args = ["--stdio"];
+        args = [ "--stdio" ];
       };
       yaml-language-server.config.yaml = {
         completion = true;
@@ -47,7 +42,7 @@ lib.mkIf config.modules.editor.enable {
     languages.language = [
       {
         name = "nix";
-        formatter.command = "alejandra";
+        formatter.command = "nixfmt";
         auto-format = true;
       }
       {
@@ -63,49 +58,47 @@ lib.mkIf config.modules.editor.enable {
         ];
       }
       {
-        name = "html";
-        auto-format = false;
-        language-servers = [
-          "vscode-html-language-server"
-          "emmet-ls"
-        ];
-        formatter = {
-          command = "prettier";
-          args = [
-            "--parser"
-            "html"
-          ];
-        };
-      }
-      {
-        name = "typescript";
-        auto-format = false;
-        language-servers = ["typescript-language-server"];
-        formatter = {
-          command = "prettier";
-          args = [
-            "--parser"
-            "typescript"
-          ];
-        };
-      }
-      {
-        name = "javascript";
-        auto-format = false;
-        language-servers = ["typescript-language-server"];
-        formatter = {
-          command = "prettier";
-          args = [
-            "--parser"
-            "typescript"
-          ];
-        };
-      }
-      {
         name = "yaml";
-        file-types = ["yaml" "yml"];
-        language-servers = ["yaml-language-server"];
+        file-types = [
+          "yaml"
+          "yml"
+        ];
+        language-servers = [ "yaml-language-server" ];
       }
-    ];
+    ]
+    # prettier picks the parser from the file name; format on demand (`:fmt`).
+    ++
+      map
+        (
+          name:
+          {
+            inherit name;
+            auto-format = false;
+            formatter = {
+              command = "prettier";
+              args = [
+                "--stdin-filepath"
+                "%{buffer_name}"
+              ];
+            };
+          }
+          // lib.optionalAttrs (name == "html") {
+            language-servers = [
+              "vscode-html-language-server"
+              "emmet-ls"
+            ];
+          }
+        )
+        [
+          "html"
+          "css"
+          "scss"
+          "javascript"
+          "jsx"
+          "typescript"
+          "tsx"
+          "json"
+          "markdown"
+        ];
   };
 }

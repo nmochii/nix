@@ -3,11 +3,11 @@
   lib,
   ...
 }:
-lib.mkIf config.modules.tools.enable {
+lib.mkIf config.my.tools.enable {
   programs.zellij = {
     enable = true;
     settings = {
-      theme = lib.mkForce "tokyo-night-light";
+      theme = "tokyo-night-light";
       show_startup_tips = false;
       support_kitty_keyboard_protocol = false;
       pane_frames = false;

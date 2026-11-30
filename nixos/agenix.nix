@@ -1,9 +1,14 @@
-{inputs, user, ...}: {
+{
+  config,
+  inputs,
+  ...
+}:
+{
   imports = [
     inputs.agenix.nixosModules.default
   ];
 
   age.identityPaths = [
-    "${user.SSoT}/secrets/personal.age.txt"
+    "${config.my.user.SSoT}/secrets/personal.age.txt"
   ];
 }

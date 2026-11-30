@@ -1,10 +1,9 @@
 {
-  user,
   config,
   lib,
   ...
 }:
-lib.mkIf config.modules.audio.enable {
+lib.mkIf config.my.audio.enable {
   security.rtkit.enable = true;
 
   services.pipewire = {
@@ -14,5 +13,5 @@ lib.mkIf config.modules.audio.enable {
     pulse.enable = true;
   };
 
-  users.users.${user.name}.extraGroups = ["audio"];
+  users.users.${config.my.user.name}.extraGroups = [ "audio" ];
 }

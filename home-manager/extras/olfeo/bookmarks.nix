@@ -1,5 +1,11 @@
-let
-  bookmarks = [
+# Appended to the toolbar after users/<name>.nix's own folders.
+{
+  config,
+  lib,
+  ...
+}:
+lib.mkIf config.my.work.olfeo.enable {
+  my.user.bookmarks.firefox = lib.mkAfter [
     {
       name = "work";
       bookmarks = [
@@ -59,17 +65,11 @@ let
           name = "sciforma";
           url = "https://ekinops.sciforma.net/sciforma/";
         }
+        {
+          name = "sharepoint";
+          url = "https://ekinops.sharepoint.com/sites/OLFEODBOEMProject/Shared%20Documents/Forms/AllItems.aspx";
+        }
       ];
     }
   ];
-in {
-  programs.firefox.profiles.default.bookmarks = {
-    force = true;
-    settings = [
-      {
-        toolbar = true;
-        inherit bookmarks;
-      }
-    ];
-  };
 }

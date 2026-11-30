@@ -1,10 +1,14 @@
-{user, ...}:
-if builtins.hasAttr "editor" user
-then
-  assert builtins.elem user.editor ["hx" "goed"]; {
-    imports = [
-      ./extras.nix
-      ./${user.editor}
-    ];
-  }
-else {}
+{
+  config,
+  lib,
+  ...
+}:
+{
+  home.sessionVariables.EDITOR = lib.mkIf config.my.editor.enable config.my.editor.program;
+
+  imports = [
+    ./extras.nix
+    ./goed
+    ./hx
+  ];
+}

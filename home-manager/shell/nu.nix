@@ -3,15 +3,14 @@
   lib,
   ...
 }:
-lib.mkIf config.modules.shell.enable {
+lib.mkIf (config.my.shell.enable && config.my.shell.program == "nu") {
   home.shell.enableNushellIntegration = true;
 
   programs.nushell = {
     enable = true;
-    environmentVariables = {
-      config.edit_mode = "emacs";
-    };
+    loadSessionVariables = true; # EDITOR, PAGER, … like the other shells
     settings = {
+      edit_mode = "emacs";
       show_banner = false;
     };
     shellAliases = {

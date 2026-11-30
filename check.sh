@@ -1,2 +1,6 @@
 #!/usr/bin/env bash
-nix eval .#nixosConfigurations.virtual-mochi.config.system.build.toplevel.drvPath && nix eval '.#homeConfigurations."akhe@agent-mochi".activationPackage.drvPath'
+set -euo pipefail
+nix fmt -- --ci
+nix flake check --no-build
+# --no-build skips derivation checks; lint is cheap, so build that one.
+nix build --no-link .#checks.x86_64-linux.lint

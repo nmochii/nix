@@ -1,21 +1,10 @@
-{
-  config,
-  lib,
-  user,
-  ...
-}:
-lib.mkIf config.modules.terminal.enable {
-  home.shellAliases = {
-    icat = "kitten icat";
-  };
-
+{ config, ... }: {
   programs.kitty = {
-    enableGitIntegration = true;
     settings = {
-      shell = user.shell;
+      shell = config.my.shell.program;
       hide_window_decorations = true;
-      font_family = "Iosevka Nerd Font";
-      font_size = 14;
+      font_family = config.my.terminal.font.name;
+      font_size = config.my.terminal.font.size;
       confirm_os_window_close = 0;
       enable_audio_bell = false;
       tab_bar_edge = "top";

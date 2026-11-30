@@ -1,18 +1,10 @@
 {
-  config,
-  lib,
-  ...
-}:
-lib.mkIf config.modules.terminal.enable {
   programs.kitty = {
     keybindings = {
       # tabs
       "super+t" = "new_tab";
       "super+Shift+[" = "previous_tab";
       "super+Shift+]" = "next_tab";
-      # clipboard
-      "ctrl+shift+c" = "copy_to_clipboard";
-      "ctrl+shift+v" = "paste_from_clipboard";
       # window
       "super+r" = "new_window";
       "super+shift+r" = "next_layout";

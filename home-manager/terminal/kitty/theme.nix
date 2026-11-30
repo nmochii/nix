@@ -3,7 +3,7 @@
   lib,
   ...
 }:
-lib.mkIf config.modules.terminal.enable {
+lib.mkIf config.programs.kitty.enable {
   programs.kitty = {
     extraConfig = "include ./seashells.conf";
   };

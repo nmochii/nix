@@ -1,15 +1,19 @@
 {
   config,
   lib,
+  inputs,
   ...
-}: {
-  imports = [];
+}:
+{
+  imports = [
+    inputs.goed.homeManagerModules.default
+  ];
 
-  config = lib.mkIf config.modules.editor.enable {
+  config = lib.mkIf (config.my.editor.enable && config.my.editor.program == "goed") {
     programs.goed = {
       enable = true;
       extensions.music.enable = true;
-      
+
       files.config = {
         editor = {
           soft_wrap = false;
@@ -19,7 +23,7 @@
         syntax.debounce = "200ms";
         format.on_save = true;
       };
-      
+
       files.mpv = {
         open.associations."*.mp4" = "mpv";
         recipe.mpv = {
@@ -27,7 +31,10 @@
           mode = "tool";
           ui = "none";
           requires = [ "mpv" ];
-          command = ["mpv" "\${file}"];
+          command = [
+            "mpv"
+            "\${file}"
+          ];
         };
       };
     };

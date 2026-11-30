@@ -1,4 +1,9 @@
-{config, ...}: {
+{
+  config,
+  lib,
+  ...
+}:
+lib.mkIf config.my.work.olfeo.enable {
   age.secrets = {
     aws_credentials = {
       file = ../../../secrets/olfeo/aws_credentials.age;

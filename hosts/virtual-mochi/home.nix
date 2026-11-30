@@ -1,7 +1,7 @@
 {
   home.stateVersion = "25.05";
 
-  modules = {
+  my = {
     tools.enable = true;
     vcs.enable = true;
     shell.enable = true;

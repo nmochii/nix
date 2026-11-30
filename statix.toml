@@ -1,0 +1,4 @@
+# `nix flake check` (checks.lint) and `statix check` use this.
+# Splitting `a.b = …; a.c = …;` is fine here: keys sit where they read best.
+disabled = ["repeated_keys"]
+ignore = ["hosts/*/hardware-configuration.nix"]

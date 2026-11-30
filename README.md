@@ -12,7 +12,7 @@ For non-NixOS hosts. Manages user environment only. System services (NetworkMana
 homeConfigurations."user@hostname" = mkHome {
   hostModule = ./hosts/hostname;
   system = "x86_64-linux";
-  user = import ./users/user.nix;
+  user = ./users/user.nix;
 };
 ```
 
@@ -24,13 +24,13 @@ home-manager switch --flake .
 
 ### Full NixOS system (`mkSystem`)
 
-Manages the system and home-manager: users, locale, agenix, and optional NixOS modules (`modules.network`, `modules.audio`, …). A graphical host enables those from `configuration.nix` and the home-manager UI stack from `home.nix` / `ui.nix`.
+Manages the system and home-manager: users, locale, agenix, and optional NixOS modules (`my.network`, `my.audio`, …). A graphical host enables those from `configuration.nix` and the home-manager UI stack from `home.nix`.
 
 ```nix
 nixosConfigurations.hostname = mkSystem {
   hostModule = ./hosts/hostname;
   system = "x86_64-linux";
-  user = import ./users/user.nix;
+  user = ./users/user.nix;
 };
 ```
 
@@ -49,22 +49,20 @@ Register the host in `flake.nix` under `homeConfigurations` or `nixosConfigurati
 Create `hosts/<hostname>/` with:
 
 - `default.nix` — imports `./hardware-configuration.nix` and `./configuration.nix`
-- `configuration.nix` — hostname, boot, `system.stateVersion`, lab-only policy, and NixOS module toggles (`modules.network.enable`, `modules.audio.enable`)
+- `configuration.nix` — hostname, boot, `system.stateVersion`, lab-only policy, and NixOS module toggles (`my.network.enable`, `my.audio.enable`)
 - `hardware-configuration.nix` — generated, never shared
-- `home.nix` — `home.stateVersion` and host-specific home-manager (`modules.editor` / `shell` / `tools` / `vcs`; `modules.ui` / `modules.terminal` only on graphical hosts; `modules.tools.extrasEnable` for extra CLI tools)
-- `ui.nix` — required when `modules.ui.enable` or `modules.terminal.enable` is set (`interface`, `terminal`, wallpaper)
+- `home.nix` — `home.stateVersion` and host-specific home-manager (`my.editor` / `shell` / `tools` / `vcs` enables; `my.ui` / `my.terminal` only on graphical hosts; `my.tools.extras.enable` for extra CLI tools)
 
 ### Standalone home-manager host (`mkHome`)
 
 Create `hosts/<hostname>/` with:
 
-- `default.nix` — extras only (for example olfeo)
-- `home.nix` — `home.stateVersion`, HM module toggles (`modules.ui` / `modules.terminal`, `modules.tools.extrasEnable`, …), genericLinux, nixGL, and other foreign-distro bits
-- `ui.nix` — desktop prefs (`interface`, `terminal`, wallpaper)
+- `default.nix` — imports `home.nix`
+- `home.nix` — `home.stateVersion`, `my.*` toggles (incl. `my.work.olfeo.enable`) and desktop prefs (`my.ui.interface`, `my.terminal.program`, wallpaper, …), genericLinux (incl. `gpu.enable` for host GPU drivers), and other foreign-distro bits
 
 Then:
 
-1. Create a user config in `users/` if needed
+1. Create a user module in `users/` if needed (schema: `users/options.nix`)
 2. Register the host in `flake.nix`
 3. Update nixpkgs and home-manager together, then apply
 
@@ -76,8 +74,10 @@ Always bump nixpkgs and home-manager together so HM modules match nixpkgs:
 nix flake update nixpkgs home-manager
 ```
 
-Eval both current outputs:
+Format check and eval every host:
 
 ```sh
 ./check.sh
 ```
+
+`nix fmt` formats; `nix flake check` (without `--no-build`) also builds every host.

@@ -1,10 +1,9 @@
 {
   config,
   lib,
-  user,
   ...
 }:
-lib.mkIf config.modules.ui.enable {
+lib.mkIf config.my.ui.enable {
   programs.firefox = {
     enable = true;
     configPath = "${config.xdg.configHome}/mozilla/firefox";
@@ -12,6 +11,10 @@ lib.mkIf config.modules.ui.enable {
       DisableFirefoxStudies = true;
       DisablePocket = true;
       DisableTelemetry = true;
+      FirefoxHome = {
+        SponsoredTopSites = false;
+        SponsoredPocket = false;
+      };
       ExtensionSettings = {
         # ublock origin
         "uBlock0@raymondhill.net" = {
@@ -29,6 +32,7 @@ lib.mkIf config.modules.ui.enable {
       settings = {
         # open previous windows and tabs
         "browser.startup.page" = 3;
+        "browser.contentblocking.category" = "strict";
       };
       search = {
         force = true;
@@ -56,7 +60,7 @@ lib.mkIf config.modules.ui.enable {
         settings = [
           {
             toolbar = true;
-            bookmarks = user.bookmarks.firefox;
+            bookmarks = config.my.user.bookmarks.firefox;
           }
         ];
       };

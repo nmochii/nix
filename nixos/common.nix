@@ -1,20 +1,27 @@
 {
-  user,
+  config,
+  lib,
   pkgs,
   ...
-}: let
-  shell = user.shell or "bash";
+}:
+let
+  shell = config.my.shell.program;
   shellPkgs = {
-    fish = pkgs.fish;
+    inherit (pkgs) fish bash;
     nu = pkgs.nushell;
-    bash = pkgs.bash;
   };
-in {
-  users.users.${user.name} = {
+in
+{
+  users.users.${config.my.user.name} = {
     isNormalUser = true;
-    description = user.fullName;
-    extraGroups = ["wheel"];
+    description = config.my.user.fullName;
+    extraGroups = [ "wheel" ];
     shell = shellPkgs.${shell};
+  };
+
+  services.xserver.xkb = {
+    inherit (config.my.keyboard) layout variant;
+    options = lib.concatStringsSep "," config.my.keyboard.options;
   };
 
   time.timeZone = "Europe/Paris";
@@ -34,7 +41,31 @@ in {
   };
 
   nix.settings = {
-    experimental-features = ["nix-command" "flakes"];
+    experimental-features = [
+      "nix-command"
+      "flakes"
+    ];
+    warn-dirty = false;
+    use-xdg-base-directories = true;
+    trusted-users = [
+      "root"
+      config.my.user.name
+    ];
+  };
+  nix.optimise.automatic = true;
+
+  # Same flow as home-manager's hms / up.
+  programs.nh = {
+    enable = true;
+    flake = config.my.user.flake;
+    clean = {
+      enable = true;
+      extraArgs = "--keep-since 14d --keep 5";
+    };
+  };
+  environment.shellAliases = {
+    os = "nh os switch";
+    os-up = "nh os switch --update --ask";
   };
 
   nixpkgs.config.allowUnfree = true;

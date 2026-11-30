@@ -3,7 +3,7 @@
   lib,
   ...
 }:
-lib.mkIf config.modules.tools.enable {
+lib.mkIf config.my.tools.enable {
   programs.ripgrep = {
     enable = true;
     arguments = [

@@ -1,19 +1,15 @@
 {
   config,
   lib,
-  user,
   ...
 }:
-lib.mkIf config.modules.vcs.enable {
+lib.mkIf config.my.vcs.enable {
   programs.git = {
     enable = true;
-    signing =
-      if user.gpgKey == ""
-      then {}
-      else {
-        key = user.gpgKey;
-        signByDefault = true;
-      };
+    signing = lib.mkIf (config.my.user.gpgKey != null) {
+      key = config.my.user.gpgKey;
+      signByDefault = true;
+    };
     ignores = [
       "node_modules"
       ".cache"
@@ -22,12 +18,13 @@ lib.mkIf config.modules.vcs.enable {
       ".venv"
       "scratch"
       "workspaces"
+      ".cursor"
       ".goed"
     ];
     settings = {
       user = {
-        name = user.fullName;
-        email = user.email;
+        name = config.my.user.fullName;
+        email = config.my.user.email;
       };
       alias = {
         cleanup = "!git branch --merged | grep -v '\\*\\|main\\|master' | xargs -n 1 -r git branch -d";
@@ -39,14 +36,19 @@ lib.mkIf config.modules.vcs.enable {
       branch.sort = "-committerdate";
       diff.ansible-vault.textconv = "ansible-vault view";
       diff.algorithm = "histogram";
+      diff.colorMoved = "default";
       fetch.prune = true;
       fetch.all = true;
+      help.autocorrect = "prompt";
       init.defaultBranch = "main";
-      merge.tool = "meld";
+      merge.conflictStyle = "zdiff3";
       push.default = "current";
       push.autoSetupRemote = true;
       pull.rebase = true;
+      rebase.autoStash = true;
+      rebase.updateRefs = true;
       rerere.enabled = true;
+      rerere.autoupdate = true;
     };
   };
 }

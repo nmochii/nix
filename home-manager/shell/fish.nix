@@ -3,7 +3,7 @@
   lib,
   ...
 }:
-lib.mkIf config.modules.shell.enable {
+lib.mkIf (config.my.shell.enable && config.my.shell.program == "fish") {
   home.shell.enableFishIntegration = true;
 
   programs.fish = {

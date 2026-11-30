@@ -1,8 +1,9 @@
 {
-  user,
+  config,
   pkgs,
   ...
-}: {
+}:
+{
   system.stateVersion = "25.05";
 
   boot.loader.grub = {
@@ -13,11 +14,11 @@
   networking = {
     hostName = "virtual-mochi";
     firewall.enable = false;
-    nameservers = ["1.1.1.1"];
+    nameservers = [ "1.1.1.1" ];
   };
 
   users.users.root.initialPassword = "root";
-  users.users.${user.name}.initialPassword = user.name;
+  users.users.${config.my.user.name}.initialPassword = config.my.user.name;
 
   security.sudo.wheelNeedsPassword = false;
 
@@ -28,12 +29,7 @@
       settings.PasswordAuthentication = true;
       settings.PermitRootLogin = "no";
     };
-    getty.autologinUser = user.name;
-    xserver.xkb = {
-      layout = "us";
-      variant = "intl";
-      options = "ctrl:nocaps";
-    };
+    getty.autologinUser = config.my.user.name;
   };
 
   environment.systemPackages = with pkgs; [

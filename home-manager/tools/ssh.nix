@@ -3,30 +3,29 @@
   system,
   config,
   lib,
-  user,
   ...
 }:
-lib.mkIf (config.modules.tools.enable && config.modules.tools.extrasEnable) {
+lib.mkIf (config.my.tools.enable && config.my.tools.extras.enable) {
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
     settings = {
-      "*" = {
-        setEnv = ''
-          TERM=xterm-256color
-        '';
-      };
       "github.com" = {
-        IdentityFile = "${user.SSoT}/ssh/github";
+        IdentityFile = "${config.my.user.SSoT}/ssh/github";
       };
+      # Passphrase once per session.
+      "*".AddKeysToAgent = "yes";
     };
   };
+
+  # GNOME already runs an agent (gcr); elsewhere start one.
+  services.ssh-agent.enable = !(config.my.ui.enable && config.my.ui.interface == "gnome");
 
   home.packages = [
     inputs.purple.packages.${system}.default
   ];
 
   home.shellAliases = {
-    "ssh:ui" = "purple --config ${user.SSoT}/ssh/purple/conf";
+    "ssh:ui" = "purple --config ${config.my.user.SSoT}/ssh/purple/conf";
   };
 }

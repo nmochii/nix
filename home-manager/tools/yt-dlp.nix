@@ -3,7 +3,7 @@
   lib,
   ...
 }:
-lib.mkIf (config.modules.tools.enable && config.modules.tools.extrasEnable) {
+lib.mkIf (config.my.tools.enable && config.my.tools.extras.enable) {
   home.shellAliases = {
     "dl:mp3" = "yt-dlp -t mp3";
     "dl:mp4" = "yt-dlp -t mp4";

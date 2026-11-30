@@ -2,13 +2,12 @@
   config,
   lib,
   pkgs,
-  user,
   ...
 }:
-lib.mkIf config.modules.tools.enable {
+lib.mkIf config.my.tools.enable {
   programs.gpg = {
     enable = true;
-    homedir = "${user.SSoT}/gnupg";
+    homedir = "${config.my.user.SSoT}/gnupg";
     settings = {
       keyserver = "keys.openpgp.org";
     };

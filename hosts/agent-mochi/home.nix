@@ -1,39 +1,33 @@
 {
-  config,
-  inputs,
-  pkgs,
-  ...
-}: {
   home.stateVersion = "25.05";
 
-  modules = {
+  my = {
     editor.enable = true;
     shell.enable = true;
     tools = {
       enable = true;
-      extrasEnable = true;
+      extras.enable = true;
     };
-    terminal.enable = true;
-    ui.enable = true;
+    terminal = {
+      enable = true;
+      program = "ghostty"; # ghostty | kitty
+    };
+    ui = {
+      enable = true;
+      interface = "gnome"; # niri (dms) | gnome
+      wallpaper = "wallpaper.jpg";
+      cursorTheme = "Yaru";
+      theme = "Yaru-dark";
+    };
     vcs.enable = true;
+    work.olfeo.enable = true;
   };
 
-  home.keyboard = {
-    layout = "us";
-    variant = "intl";
-    options = ["ctrl:nocaps"];
+  targets.genericLinux = {
+    enable = true;
+    # Mesa from our nixpkgs in /run/opengl-driver (Intel GPU). After a Mesa
+    # update, activation prints a `sudo …/non-nixos-gpu-setup` to re-run.
+    gpu.enable = true;
   };
-
-  targets.genericLinux.enable = true;
   xdg.mime.enable = true;
-
-  targets.genericLinux.nixGL.packages = inputs.nixgl.packages;
-  targets.genericLinux.nixGL.defaultWrapper = "mesa";
-  targets.genericLinux.nixGL.installScripts = ["mesa"];
-
-  programs = {
-    ghostty.package = config.lib.nixGL.wrap pkgs.ghostty;
-    firefox.package = config.lib.nixGL.wrap pkgs.firefox;
-    mpv.package = config.lib.nixGL.wrap pkgs.mpv;
-  };
 }

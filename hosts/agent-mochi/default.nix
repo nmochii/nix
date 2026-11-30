@@ -1,6 +1,3 @@
 {
-  imports = [
-    ./home.nix
-    ../../home-manager/extras/olfeo
-  ];
+  imports = [ ./home.nix ];
 }

@@ -2,15 +2,13 @@
   config,
   lib,
   pkgs,
-  user,
-  mylib,
   inputs,
   system,
   ...
 }:
-lib.mkIf (config.modules.tools.enable && config.modules.tools.extrasEnable) {
+lib.mkIf (config.my.tools.enable && config.my.tools.extras.enable) {
   home.packages = [
-    # inputs.clin.packages.${system}.default
+    inputs.clin.packages.${system}.default
     pkgs.glow # deps
   ];
 
@@ -23,9 +21,9 @@ lib.mkIf (config.modules.tools.enable && config.modules.tools.extrasEnable) {
     path = "${config.xdg.configHome}/clin/key.bin";
   };
 
-  home.file."${config.xdg.configHome}/clin/config.toml".source = mylib.mkToml "clin-config" {
+  xdg.configFile."clin/config.toml".source = (pkgs.formats.toml { }).generate "clin-config" {
     core = {
-      storage_path = "${user.SSoT}/notes/";
+      storage_path = "${config.my.user.SSoT}/notes/";
       mouse_enabled = true;
     };
     editor = {

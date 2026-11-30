@@ -4,7 +4,8 @@
   pkgs,
   inputs,
   ...
-}: {
+}:
+{
   imports = [
     inputs.niri.homeModules.niri
     inputs.dankMaterialShell.homeModules.dank-material-shell
@@ -14,10 +15,14 @@
     ./prefs.nix
   ];
 
-  config = lib.mkIf config.modules.ui.enable {
+  config = lib.mkIf (config.my.ui.enable && config.my.ui.interface == "niri") {
     home.packages = [
       pkgs.xwayland-satellite
     ];
-    programs.niri.enable = true;
+    programs.niri = {
+      enable = true;
+      # niri from our nixpkgs: the pinned niri-flake's own build no longer evaluates against it.
+      package = pkgs.niri;
+    };
   };
 }
